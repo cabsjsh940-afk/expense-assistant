@@ -1,0 +1,31 @@
+{
+  "name": "expense-assistant-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "报销助手后端服务：发票解析、附件整理与报销单 PDF 生成",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "check": "node scripts/check-digests.js && node scripts/check-replies.js && node scripts/check-names.js",
+    "check:syntax": "find . -path './node_modules' -prune -o -type f -name '*.js' -exec node --check {} \\;"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "adm-zip": "^0.5.16",
+    "cors": "^2.8.6",
+    "express": "^4.22.2",
+    "express-rate-limit": "^7.4.0",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "pdfkit": "^0.16.0",
+    "pg": "^8.21.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
